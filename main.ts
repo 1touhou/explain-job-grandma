@@ -92,6 +92,12 @@ function validate(line: string): void {
   if (/[\r\n]/.test(line)) {
     throw new Error("line must be a single line");
   }
+  // Spacing guard: a one-sentence gate entry should be cleanly spaced.
+  if (line !== line.trim() || / {2,}/.test(line)) {
+    throw new Error(
+      "line must have no leading/trailing whitespace or double spaces",
+    );
+  }
   if (!/[.!?]$/.test(line)) {
     throw new Error("line must end with terminal punctuation");
   }
